@@ -3,486 +3,606 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PowerFit Studio</title>
+<title>JOHN REED Fitness – Berlin Kreuzberg</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --red: #E8352A;
-    --dark: #0f0f0f;
-    --darker: #080808;
-    --gray: #1a1a1a;
-    --light: #f5f5f0;
-    --muted: #888;
-    --border: rgba(255,255,255,0.08);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--darker);
-    color: var(--light);
-    overflow-x: hidden;
-  }
+:root {
+  --black: #000;
+  --dark: #0a0a0a;
+  --gray: #111;
+  --gray2: #1a1a1a;
+  --light: #f0ece4;
+  --gold: #c9a84c;
+  --gold2: #e2c06a;
+  --muted: #555;
+  --border: rgba(255,255,255,0.07);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--black); color:var(--light); overflow-x:hidden; }
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 1.25rem 3rem;
-    background: rgba(8,8,8,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; }
-  .logo span { color: var(--red); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 300; letter-spacing: 0.5px; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--light); }
-  .nav-cta {
-    background: var(--red); color: white; border: none;
-    padding: 10px 22px; font-size: 13px; font-family: 'DM Sans', sans-serif;
-    font-weight: 500; letter-spacing: 0.5px; cursor: pointer;
-    transition: opacity 0.2s;
-  }
-  .nav-cta:hover { opacity: 0.85; }
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 3rem;
+  background:rgba(0,0,0,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.logo { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:5px; color:var(--light); text-decoration:none; }
+.logo em { color:var(--gold); font-style:normal; }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:12px; letter-spacing:1px; text-transform:uppercase; transition:color 0.2s; }
+.nav-links a:hover { color:var(--light); }
+.nav-cta { background:var(--gold); color:var(--black); border:none; padding:9px 24px; font-size:11px; font-family:'DM Sans',sans-serif; font-weight:500; letter-spacing:2px; text-transform:uppercase; cursor:pointer; transition:background 0.2s; }
+.nav-cta:hover { background:var(--gold2); }
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 3rem 5rem;
-    position: relative;
-    background: var(--darker);
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 40%, rgba(232,53,42,0.12) 0%, transparent 65%);
-  }
-  .hero-line {
-    position: absolute; top: 0; left: 3rem;
-    width: 1px; height: 100%; background: var(--border);
-  }
-  .hero-tag {
-    font-size: 11px; letter-spacing: 3px; color: var(--red);
-    text-transform: uppercase; margin-bottom: 1.5rem;
-    animation: fadeUp 0.8s ease both;
-  }
-  .hero h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(72px, 12vw, 160px);
-    line-height: 0.9;
-    letter-spacing: -1px;
-    animation: fadeUp 0.8s ease 0.1s both;
-  }
-  .hero h1 .outline {
-    -webkit-text-stroke: 1px var(--light);
-    color: transparent;
-  }
-  .hero h1 .red { color: var(--red); }
-  .hero-sub {
-    max-width: 400px;
-    font-size: 15px; font-weight: 300; color: var(--muted);
-    line-height: 1.7; margin-top: 2rem;
-    animation: fadeUp 0.8s ease 0.2s both;
-  }
-  .hero-actions {
-    display: flex; gap: 1rem; align-items: center; margin-top: 2.5rem;
-    animation: fadeUp 0.8s ease 0.3s both;
-  }
-  .btn-red {
-    background: var(--red); color: white; border: none;
-    padding: 14px 32px; font-size: 14px; font-family: 'DM Sans', sans-serif;
-    font-weight: 500; cursor: pointer; letter-spacing: 0.5px;
-    transition: opacity 0.2s;
-  }
-  .btn-red:hover { opacity: 0.85; }
-  .btn-ghost {
-    background: transparent; color: var(--muted); border: 1px solid var(--border);
-    padding: 14px 32px; font-size: 14px; font-family: 'DM Sans', sans-serif;
-    cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s;
-  }
-  .btn-ghost:hover { color: var(--light); border-color: rgba(255,255,255,0.25); }
-  .hero-stats {
-    position: absolute; right: 3rem; bottom: 5rem;
-    display: flex; flex-direction: column; gap: 2rem;
-    animation: fadeUp 0.8s ease 0.4s both;
-  }
-  .hero-stat { text-align: right; }
-  .hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--light); line-height: 1; }
-  .hero-stat-label { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+/* BANNER */
+.banner { margin-top:57px; background:var(--gold); padding:9px 2rem; text-align:center; font-size:12px; font-weight:500; color:var(--black); letter-spacing:1px; text-transform:uppercase; }
 
-  /* TICKER */
-  .ticker {
-    background: var(--red); padding: 12px 0; overflow: hidden;
-    white-space: nowrap;
-  }
-  .ticker-inner { display: inline-block; animation: ticker 20s linear infinite; }
-  .ticker-inner span {
-    font-family: 'Bebas Neue', sans-serif; font-size: 16px;
-    letter-spacing: 3px; margin: 0 2rem; color: white;
-  }
-  .ticker-inner span.dot { color: rgba(255,255,255,0.4); }
+/* HERO */
+.hero {
+  height:100vh; position:relative; display:flex; align-items:flex-end;
+  padding:0 3rem 5rem; overflow:hidden;
+}
+.hero-img {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800&q=80') center/cover no-repeat;
+}
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to right, rgba(0,0,0,0.88) 45%, rgba(0,0,0,0.2)),
+             linear-gradient(to top, rgba(0,0,0,0.95) 15%, transparent 55%);
+}
+.hero-content { position:relative; z-index:2; max-width:700px; }
+.hero-tag { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:1.25rem; display:flex; align-items:center; gap:10px; }
+.hero-tag::before { content:''; width:32px; height:1px; background:var(--gold); }
+.hero h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(60px,10vw,130px); line-height:0.92; }
+.hero h1 .outline { -webkit-text-stroke:1px rgba(240,236,228,0.25); color:transparent; }
+.hero h1 .gold { color:var(--gold); }
+.hero-desc { font-size:15px; color:rgba(240,236,228,0.6); font-weight:300; line-height:1.8; margin-top:1.75rem; max-width:440px; }
+.hero-actions { display:flex; gap:1rem; margin-top:2.5rem; flex-wrap:wrap; }
+.btn-gold { background:var(--gold); color:var(--black); border:none; padding:14px 32px; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Sans',sans-serif; font-weight:500; cursor:pointer; transition:background 0.2s; }
+.btn-gold:hover { background:var(--gold2); }
+.btn-ghost { background:transparent; color:var(--light); border:1px solid rgba(255,255,255,0.2); padding:14px 32px; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Sans',sans-serif; cursor:pointer; transition:border-color 0.2s; }
+.btn-ghost:hover { border-color:rgba(255,255,255,0.5); }
+.hero-stats { position:absolute; right:3rem; bottom:5rem; z-index:2; display:flex; flex-direction:column; gap:2rem; }
+.hero-stat { text-align:right; padding-right:1rem; border-right:2px solid var(--gold); }
+.stat-num { font-family:'Bebas Neue',sans-serif; font-size:42px; color:var(--gold); line-height:1; }
+.stat-lbl { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
 
-  /* SECTIONS */
-  section { padding: 6rem 3rem; }
-  .section-label {
-    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
-    color: var(--red); margin-bottom: 1rem;
-  }
-  .section-title {
-    font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 64px);
-    line-height: 1; margin-bottom: 3rem;
-  }
+/* SPECIAL */
+.special { background:var(--gold); padding:4rem 3rem; display:flex; justify-content:space-between; align-items:center; gap:2rem; flex-wrap:wrap; }
+.special-l h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5vw,68px); color:var(--black); line-height:1; }
+.special-l p { font-size:14px; color:rgba(0,0,0,0.6); margin-top:0.75rem; font-weight:300; max-width:420px; line-height:1.7; }
+.special-r { text-align:right; flex-shrink:0; }
+.sp-old { font-size:14px; color:rgba(0,0,0,0.35); text-decoration:line-through; }
+.sp-price { font-family:'Bebas Neue',sans-serif; font-size:88px; color:var(--black); line-height:1; }
+.sp-price span { font-size:22px; font-family:'DM Sans',sans-serif; font-weight:300; }
+.sp-note { font-size:11px; color:rgba(0,0,0,0.45); margin-top:4px; }
+.btn-dark { background:var(--black); color:var(--gold); border:none; padding:13px 28px; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-family:'DM Sans',sans-serif; font-weight:500; cursor:pointer; margin-top:1.25rem; transition:opacity 0.2s; }
+.btn-dark:hover { opacity:0.8; }
 
-  /* KURSE */
-  .kurse { background: var(--dark); }
-  .kurse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
-  .kurs-card {
-    background: var(--dark); padding: 2.5rem 2rem;
-    transition: background 0.3s;
-    position: relative; overflow: hidden;
-  }
-  .kurs-card:hover { background: var(--gray); }
-  .kurs-num {
-    font-family: 'Bebas Neue', sans-serif; font-size: 64px;
-    color: rgba(255,255,255,0.04); position: absolute; top: 1rem; right: 1.5rem;
-    line-height: 1;
-  }
-  .kurs-icon {
-    width: 44px; height: 44px; background: rgba(232,53,42,0.12);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 1.5rem;
-  }
-  .kurs-icon svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 1.5; }
-  .kurs-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1px; margin-bottom: 0.5rem; }
-  .kurs-info { font-size: 13px; color: var(--muted); font-weight: 300; }
-  .kurs-tag {
-    display: inline-block; background: var(--red); color: white;
-    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-    padding: 3px 10px; margin-top: 1rem;
-  }
+/* TICKER */
+.ticker { background:var(--dark); padding:11px 0; overflow:hidden; white-space:nowrap; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.ticker-inner { display:inline-block; animation:ticker 35s linear infinite; }
+.ticker-inner s { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:3px; margin:0 2.5rem; color:var(--muted); font-style:normal; }
+.ticker-inner s.dot { color:var(--gold); }
 
-  /* PREISE */
-  .preise { background: var(--darker); }
-  .preise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
-  .preis-card {
-    background: var(--darker); padding: 2.5rem 2rem;
-    position: relative;
-  }
-  .preis-card.featured { background: var(--red); }
-  .preis-card.featured .preis-desc { color: rgba(255,255,255,0.7); }
-  .preis-card.featured .preis-feature { color: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.15); }
-  .preis-card.featured .btn-plan { background: white; color: var(--red); }
-  .plan-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
-  .preis-card.featured .plan-label { color: rgba(255,255,255,0.6); }
-  .preis-num { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1; }
-  .preis-num sup { font-size: 28px; vertical-align: top; margin-top: 10px; display: inline-block; }
-  .preis-num sub { font-size: 16px; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--muted); }
-  .preis-card.featured .preis-num sub { color: rgba(255,255,255,0.6); }
-  .preis-desc { font-size: 13px; color: var(--muted); margin-top: 0.5rem; margin-bottom: 2rem; font-weight: 300; }
-  .preis-features { display: flex; flex-direction: column; gap: 0; margin-bottom: 2rem; }
-  .preis-feature {
-    font-size: 13px; color: var(--light); padding: 12px 0;
-    border-bottom: 1px solid var(--border); font-weight: 300;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .preis-feature::before { content: '—'; color: var(--red); flex-shrink: 0; }
-  .preis-card.featured .preis-feature::before { color: white; }
-  .btn-plan {
-    width: 100%; background: transparent; color: var(--light);
-    border: 1px solid var(--border); padding: 13px;
-    font-size: 13px; font-family: 'DM Sans', sans-serif;
-    letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s;
-  }
-  .btn-plan:hover { border-color: rgba(255,255,255,0.3); }
+/* COUNTDOWN */
+.cd-bar { background:var(--gray); padding:1.5rem 3rem; display:flex; align-items:center; justify-content:center; gap:2rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.cd-lbl { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); }
+.cd-boxes { display:flex; gap:8px; }
+.cd-box { background:var(--black); border:1px solid var(--border); padding:8px 18px; text-align:center; min-width:68px; }
+.cd-num { font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; color:var(--gold); }
+.cd-unit { font-size:9px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
 
-  /* TRAINER */
-  .trainer { background: var(--dark); }
-  .trainer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .trainer-card { }
-  .trainer-avatar {
-    width: 100%; aspect-ratio: 3/4;
-    background: var(--gray);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 1.25rem; position: relative; overflow: hidden;
-  }
-  .trainer-initials {
-    font-family: 'Bebas Neue', sans-serif; font-size: 80px;
-    color: rgba(255,255,255,0.06); letter-spacing: 4px;
-  }
-  .trainer-tag {
-    position: absolute; bottom: 1rem; left: 1rem;
-    background: var(--red); font-size: 10px; letter-spacing: 2px;
-    text-transform: uppercase; padding: 4px 12px; color: white;
-  }
-  .trainer-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; }
-  .trainer-role { font-size: 13px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+/* PLANS */
+.plans-sec { padding:6rem 3rem; background:var(--dark); }
+.sec-label { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem; }
+.sec-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5vw,64px); line-height:1; margin-bottom:0.5rem; }
+.sec-sub { font-size:14px; color:var(--muted); font-weight:300; margin-bottom:3.5rem; }
 
-  /* CTA */
-  .cta-section {
-    background: var(--red); padding: 6rem 3rem;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .cta-section h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(48px, 6vw, 80px); line-height: 1;
-    max-width: 600px;
-  }
-  .cta-right { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
-  .cta-right p { font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 300; max-width: 280px; text-align: right; }
-  .btn-white {
-    background: white; color: var(--red); border: none;
-    padding: 14px 36px; font-size: 14px; font-family: 'DM Sans', sans-serif;
-    font-weight: 500; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s;
-  }
-  .btn-white:hover { opacity: 0.9; }
+.plans { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+.plan { background:var(--dark); padding:2.5rem 2rem; display:flex; flex-direction:column; position:relative; }
+.plan.feat { background:var(--gray2); }
+.plan-badge { position:absolute; top:0; left:0; right:0; background:var(--gold); color:var(--black); font-size:9px; letter-spacing:3px; text-transform:uppercase; padding:5px; text-align:center; font-weight:500; }
+.p-cluster { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem; margin-top:1.5rem; }
+.p-name { font-family:'Bebas Neue',sans-serif; font-size:30px; letter-spacing:1px; margin-bottom:1.5rem; }
+.p-old { font-size:12px; color:var(--muted); text-decoration:line-through; }
+.p-price { font-family:'Bebas Neue',sans-serif; font-size:64px; line-height:1; }
+.p-price sub { font-size:13px; font-family:'DM Sans',sans-serif; font-weight:300; color:var(--muted); }
+.p-save { display:inline-block; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.2); color:var(--gold); font-size:10px; padding:3px 10px; margin-top:6px; letter-spacing:1px; }
+.p-div { height:1px; background:var(--border); margin:1.5rem 0; }
+.p-feats { flex:1; display:flex; flex-direction:column; margin-bottom:2rem; }
+.pf { display:flex; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; font-weight:300; align-items:flex-start; }
+.pf:last-child { border:none; }
+.pf.on { color:var(--light); }
+.pf.off { color:#333; }
+.pfi { flex-shrink:0; font-size:12px; color:var(--gold); }
+.pfi-x { flex-shrink:0; font-size:12px; color:#2a2a2a; }
+.btn-p { width:100%; padding:13px; font-size:11px; font-family:'DM Sans',sans-serif; font-weight:500; letter-spacing:2px; text-transform:uppercase; cursor:pointer; border:none; transition:all 0.2s; }
+.btn-p-g { background:var(--gold); color:var(--black); }
+.btn-p-g:hover { background:var(--gold2); }
+.btn-p-o { background:transparent; color:var(--light); border:1px solid var(--border); }
+.btn-p-o:hover { border-color:rgba(255,255,255,0.3); }
+.p-note { font-size:10px; color:var(--muted); text-align:center; margin-top:10px; }
 
-  /* FOOTER */
-  footer {
-    background: var(--darker); padding: 2.5rem 3rem;
-    display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid var(--border);
-  }
-  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; }
-  .footer-logo span { color: var(--red); }
-  .footer-info { font-size: 13px; color: var(--muted); font-weight: 300; }
-  .footer-links { display: flex; gap: 1.5rem; }
-  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 1px; }
-  .footer-links a:hover { color: var(--light); }
+/* GALLERY */
+.gallery { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:300px 300px; gap:2px; }
+.gal-item { overflow:hidden; position:relative; }
+.gal-item:first-child { grid-row:span 2; }
+.gal-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; filter:brightness(0.8) contrast(1.05); }
+.gal-item:hover img { transform:scale(1.04); filter:brightness(0.9) contrast(1.05); }
+.gal-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.2); }
 
-  /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+/* STUDIO FEATURES */
+.features { padding:6rem 3rem; background:var(--black); }
+.feat-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); margin-top:3rem; }
+.feat-card { background:var(--black); padding:2.5rem 2rem; transition:background 0.3s; }
+.feat-card:hover { background:var(--gray); }
+.feat-num { font-family:'Bebas Neue',sans-serif; font-size:48px; color:var(--gold); line-height:1; margin-bottom:0.5rem; opacity:0.4; }
+.feat-title { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:1px; margin-bottom:0.75rem; }
+.feat-desc { font-size:13px; color:var(--muted); font-weight:300; line-height:1.7; }
 
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero { padding: 0 1.5rem 4rem; }
-    .hero-stats { display: none; }
-    section { padding: 4rem 1.5rem; }
-    .kurse-grid, .preise-grid, .trainer-grid { grid-template-columns: 1fr; }
-    .cta-section { flex-direction: column; gap: 2rem; text-align: center; }
-    .cta-right { align-items: center; }
-    .cta-right p { text-align: center; }
-    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-  }
+/* QUOTE SECTION */
+.quote-sec {
+  padding:6rem 3rem; position:relative; overflow:hidden;
+  background:var(--gray);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+}
+.quote-bg { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1600&q=80') center/cover; opacity:0.08; }
+.quote-content { position:relative; z-index:2; max-width:800px; }
+.quote-mark { font-family:'Bebas Neue',sans-serif; font-size:120px; color:var(--gold); line-height:0.7; opacity:0.3; }
+.quote-text { font-family:'Bebas Neue',sans-serif; font-size:clamp(28px,4vw,52px); line-height:1.1; color:var(--light); margin-top:1rem; }
+.quote-text em { color:var(--gold); font-style:normal; }
+.quote-author { font-size:12px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; margin-top:2rem; }
+
+/* REVIEWS */
+.reviews { padding:6rem 3rem; background:var(--dark); }
+.reviews-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
+.rating-big { display:flex; align-items:baseline; gap:1rem; }
+.rating-num { font-family:'Bebas Neue',sans-serif; font-size:80px; color:var(--gold); line-height:1; }
+.rating-stars { font-size:22px; color:var(--gold); letter-spacing:3px; }
+.rating-total { font-size:13px; color:var(--muted); font-weight:300; }
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+.rev-card { background:var(--dark); padding:2rem; }
+.rev-stars { color:var(--gold); font-size:13px; letter-spacing:3px; margin-bottom:1rem; }
+.rev-text { font-size:14px; color:rgba(240,236,228,0.7); font-weight:300; line-height:1.8; font-style:italic; margin-bottom:1rem; }
+.rev-author { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+
+/* VERGLEICHSTABELLE */
+.tabelle { padding:6rem 3rem; background:var(--black); }
+.table-wrap { overflow-x:auto; margin-top:3rem; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+thead th { padding:1rem 1.5rem; text-align:center; font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:1px; border-bottom:1px solid var(--border); color:var(--light); }
+thead th:first-child { text-align:left; font-size:12px; font-family:'DM Sans',sans-serif; color:var(--muted); font-weight:300; letter-spacing:1px; text-transform:uppercase; }
+thead th.gc { color:var(--gold); }
+tbody tr { border-bottom:1px solid var(--border); }
+tbody tr:last-child { border:none; }
+tbody td { padding:12px 1.5rem; color:var(--muted); font-weight:300; text-align:center; }
+tbody td:first-child { text-align:left; color:var(--light); }
+.cg { color:var(--gold); font-size:16px; }
+.cx { color:#222; font-size:16px; }
+
+/* FAQ */
+.faq { padding:6rem 3rem; background:var(--gray); }
+.faq-inner { max-width:760px; margin:3rem auto 0; }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-q { padding:1.25rem 0; font-size:15px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:color 0.2s; }
+.faq-q:hover { color:var(--gold); }
+.faq-ico { font-size:18px; color:var(--muted); transition:transform 0.3s; flex-shrink:0; }
+.faq-a { display:none; padding-bottom:1.25rem; font-size:14px; color:var(--muted); font-weight:300; line-height:1.8; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-ico { transform:rotate(45deg); color:var(--gold); }
+
+/* LOCATION */
+.location { padding:4rem 3rem; background:var(--gray2); border-top:1px solid var(--border); }
+.loc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+.loc-item { display:flex; gap:1rem; }
+.loc-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+.loc-label { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.loc-val { font-size:14px; font-weight:300; color:var(--light); line-height:1.6; }
+
+/* CTA FINAL */
+.cta-final {
+  position:relative; padding:7rem 3rem; overflow:hidden;
+  display:flex; justify-content:space-between; align-items:center; gap:2rem; flex-wrap:wrap;
+}
+.cta-bg { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80') center/cover; filter:brightness(0.15) saturate(0.3); }
+.cta-content { position:relative; z-index:2; }
+.cta-content h2 { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,6vw,80px); line-height:1; }
+.cta-content h2 em { color:var(--gold); font-style:normal; }
+.cta-content p { font-size:14px; color:rgba(240,236,228,0.6); margin-top:0.75rem; font-weight:300; }
+.cta-btns { position:relative; z-index:2; display:flex; gap:1rem; flex-wrap:wrap; }
+
+/* FOOTER */
+footer { background:var(--black); padding:3rem; border-top:1px solid var(--border); }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:2.5rem; }
+.f-logo { font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:5px; color:var(--light); margin-bottom:1rem; }
+.f-logo em { color:var(--gold); font-style:normal; }
+.f-desc { font-size:13px; color:var(--muted); font-weight:300; line-height:1.7; }
+.f-col h4 { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+.f-col a { display:block; font-size:13px; color:var(--muted); text-decoration:none; margin-bottom:8px; font-weight:300; transition:color 0.2s; }
+.f-col a:hover { color:var(--light); }
+.f-bottom { border-top:1px solid var(--border); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; }
+.f-bottom p { font-size:11px; color:#2a2a2a; }
+
+/* WA FLOAT */
+.wa-btn { position:fixed; bottom:2rem; right:2rem; z-index:300; background:#25D366; color:#fff; border:none; width:54px; height:54px; border-radius:50%; font-size:24px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 24px rgba(37,211,102,0.3); transition:transform 0.2s; }
+.wa-btn:hover { transform:scale(1.1); }
+
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+@media(max-width:900px) {
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .hero { padding:0 1.5rem 4rem; }
+  .hero-stats { display:none; }
+  .plans-sec,.features,.reviews,.tabelle,.faq,.location { padding:4rem 1.5rem; }
+  .plans,.feat-grid,.reviews-grid { grid-template-columns:1fr; }
+  .gallery { grid-template-columns:1fr 1fr; grid-template-rows:200px 200px 200px; }
+  .gallery .gal-item:first-child { grid-row:span 1; }
+  .special,.cta-final { flex-direction:column; padding:3rem 1.5rem; }
+  .special-r { text-align:left; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .loc-grid { grid-template-columns:1fr; }
+  .reviews-header { flex-direction:column; }
+}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">POWER<span>FIT</span></div>
+  <a href="#" class="logo">JOHN <em>REED</em></a>
   <ul class="nav-links">
-    <li><a href="#kurse">Kurse</a></li>
-    <li><a href="#preise">Preise</a></li>
-    <li><a href="#trainer">Trainer</a></li>
+    <li><a href="#mitglied">Mitgliedschaft</a></li>
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#bewertungen">Bewertungen</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
   </ul>
-  <button class="nav-cta">Probetraining</button>
+  <button class="nav-cta" onclick="window.open('https://wa.me/4930695054190?text=Hallo%2C%20ich%20m%C3%B6chte%20Mitglied%20werden%20bei%20JOHN%20REED%20Kreuzberg!')">Jetzt beitreten</button>
 </nav>
 
+<div class="banner">🔥 Flex Special — Nur bis 26. Mai: 2 Monate für 10 €/Monat · Keine Anmeldegebühr</div>
+
+<!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-line"></div>
-  <p class="hero-tag">Fitnessstudio · Berlin Mitte</p>
-  <h1>
-    STÄRKER<br>
-    <span class="outline">ALS</span><br>
-    <span class="red">GESTERN.</span>
-  </h1>
-  <p class="hero-sub">Modernes Training, erfahrene Trainer und eine Community die dich täglich pusht. Dein erstes Probetraining ist kostenlos.</p>
-  <div class="hero-actions">
-    <button class="btn-red">Jetzt starten</button>
-    <button class="btn-ghost">Mehr erfahren</button>
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Berlin Kreuzberg · Kottbusser Damm 1</p>
+    <h1>NOT YOUR<br><span class="outline">AVERAGE</span><br><span class="gold">GYM.</span></h1>
+    <p class="hero-desc">Musik, Design, Community — JOHN REED Kreuzberg ist mehr als ein Fitnessstudio. 4,5 Sterne, 3.973 Bewertungen. Erlebe Training auf einem anderen Level.</p>
+    <div class="hero-actions">
+      <button class="btn-gold" onclick="document.getElementById('mitglied').scrollIntoView({behavior:'smooth'})">Mitglied werden</button>
+      <button class="btn-ghost" onclick="window.open('https://wa.me/4930695054190?text=Ich%20m%C3%B6chte%20ein%20Probetraining%20buchen!')">Probetraining buchen</button>
+    </div>
   </div>
   <div class="hero-stats">
-    <div class="hero-stat">
-      <div class="hero-stat-num">1.200+</div>
-      <div class="hero-stat-label">Mitglieder</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">18</div>
-      <div class="hero-stat-label">Kurse / Woche</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">8</div>
-      <div class="hero-stat-label">Trainer</div>
-    </div>
+    <div class="hero-stat"><div class="stat-num">4,5★</div><div class="stat-lbl">Google Rating</div></div>
+    <div class="hero-stat"><div class="stat-num">3.973</div><div class="stat-lbl">Bewertungen</div></div>
+    <div class="hero-stat"><div class="stat-num">47</div><div class="stat-lbl">Clubs EU</div></div>
   </div>
 </section>
 
-<div class="ticker">
-  <div class="ticker-inner">
-    <span>HIIT TRAINING</span><span class="dot">·</span>
-    <span>KRAFTTRAINING</span><span class="dot">·</span>
-    <span>YOGA & MOBILITY</span><span class="dot">·</span>
-    <span>PERSONAL TRAINING</span><span class="dot">·</span>
-    <span>BOXING</span><span class="dot">·</span>
-    <span>FUNCTIONAL FITNESS</span><span class="dot">·</span>
-    <span>HIIT TRAINING</span><span class="dot">·</span>
-    <span>KRAFTTRAINING</span><span class="dot">·</span>
-    <span>YOGA & MOBILITY</span><span class="dot">·</span>
-    <span>PERSONAL TRAINING</span><span class="dot">·</span>
-    <span>BOXING</span><span class="dot">·</span>
-    <span>FUNCTIONAL FITNESS</span><span class="dot">·</span>
+<!-- SPECIAL OFFER -->
+<div class="special">
+  <div class="special-l">
+    <h2>FLEX SPECIAL.<br>NUR BIS 26. MAI.</h2>
+    <p>Trainiere die ersten 2 Monate für je 10 € — danach dauerhaft nur 30 €/Monat statt 60 €. Keine Anmeldegebühr. Monatlich kündbar. Nur für Neukunden.</p>
+  </div>
+  <div class="special-r">
+    <div class="sp-old">statt 60 €/Monat</div>
+    <div class="sp-price">10<span>€/Monat</span></div>
+    <div class="sp-note">Für die ersten 2 Monate · Cluster 1 · Kreuzberg</div>
+    <button class="btn-dark" onclick="window.open('https://wa.me/4930695054190?text=Ich%20m%C3%B6chte%20das%20Flex%20Special%20nutzen!')">Jetzt sichern</button>
   </div>
 </div>
 
-<section class="kurse" id="kurse">
-  <p class="section-label">Was wir anbieten</p>
-  <h2 class="section-title">UNSERE KURSE</h2>
-  <div class="kurse-grid">
-    <div class="kurs-card">
-      <div class="kurs-num">01</div>
-      <div class="kurs-icon">
-        <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-      </div>
-      <div class="kurs-name">HIIT Training</div>
-      <div class="kurs-info">Mo · Mi · Fr &nbsp;|&nbsp; 60 Minuten</div>
-      <div class="kurs-tag">Beliebt</div>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <s>LIVE DJS</s><s class="dot">✦</s><s>PREMIUM GERÄTE</s><s class="dot">✦</s><s>KEINE ANMELDEGEBÜHR</s><s class="dot">✦</s><s>MONATLICH KÜNDBAR</s><s class="dot">✦</s><s>BERLIN KREUZBERG</s><s class="dot">✦</s><s>4,5 STERNE GOOGLE</s><s class="dot">✦</s><s>3.973 BEWERTUNGEN</s><s class="dot">✦</s><s>47 CLUBS IN EUROPA</s><s class="dot">✦</s>
+    <s>LIVE DJS</s><s class="dot">✦</s><s>PREMIUM GERÄTE</s><s class="dot">✦</s><s>KEINE ANMELDEGEBÜHR</s><s class="dot">✦</s><s>MONATLICH KÜNDBAR</s><s class="dot">✦</s><s>BERLIN KREUZBERG</s><s class="dot">✦</s><s>4,5 STERNE GOOGLE</s><s class="dot">✦</s><s>3.973 BEWERTUNGEN</s><s class="dot">✦</s><s>47 CLUBS IN EUROPA</s><s class="dot">✦</s>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="cd-bar">
+  <div class="cd-lbl">Angebot endet in</div>
+  <div class="cd-boxes">
+    <div class="cd-box"><div class="cd-num" id="cd-d">10</div><div class="cd-unit">Tage</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-unit">Std</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-unit">Min</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-unit">Sek</div></div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="gal-item"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=85" alt="Gym Kreuzberg"><div class="gal-overlay"></div></div>
+  <div class="gal-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=85" alt="Training"><div class="gal-overlay"></div></div>
+  <div class="gal-item"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=85" alt="Geräte"><div class="gal-overlay"></div></div>
+  <div class="gal-item"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=85" alt="Hanteln"><div class="gal-overlay"></div></div>
+  <div class="gal-item"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=85" alt="Studio"><div class="gal-overlay"></div></div>
+</div>
+
+<!-- STUDIO FEATURES -->
+<section class="features" id="studio">
+  <p class="sec-label">Das Studio</p>
+  <h2 class="sec-title">MEHR ALS EIN GYM</h2>
+  <p class="sec-sub">Kreuzberg hat seinen eigenen Rhythmus. Unser Studio auch.</p>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-num">01</div>
+      <div class="feat-title">Live DJs</div>
+      <div class="feat-desc">Echte DJs spielen live während du trainierst. Kein Playlist-Einheitsbrei — echte Energie.</div>
     </div>
-    <div class="kurs-card">
-      <div class="kurs-num">02</div>
-      <div class="kurs-icon">
-        <svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12M2 7h4M18 7h4M2 17h4M18 17h4"/></svg>
-      </div>
-      <div class="kurs-name">Krafttraining</div>
-      <div class="kurs-info">Di · Do · Sa &nbsp;|&nbsp; 75 Minuten</div>
+    <div class="feat-card">
+      <div class="feat-num">02</div>
+      <div class="feat-title">Premium Geräte</div>
+      <div class="feat-desc">Viele Kabelzüge, moderne Geräte, sauber und gut strukturiert — das sagen unsere 3.973 Mitglieder.</div>
     </div>
-    <div class="kurs-card">
-      <div class="kurs-num">03</div>
-      <div class="kurs-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v8M9 10l3-3 3 3M9 21l3-6 3 6"/></svg>
-      </div>
-      <div class="kurs-name">Yoga & Mobility</div>
-      <div class="kurs-info">Mo · Mi · So &nbsp;|&nbsp; 60 Minuten</div>
+    <div class="feat-card">
+      <div class="feat-num">03</div>
+      <div class="feat-title">Einzigartiges Design</div>
+      <div class="feat-desc">Kein Standard-Gym. JOHN REED Kreuzberg hat sein eigenes unverwechselbares Ambiente.</div>
     </div>
-    <div class="kurs-card">
-      <div class="kurs-num">04</div>
-      <div class="kurs-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-      </div>
-      <div class="kurs-name">Boxing</div>
-      <div class="kurs-info">Di · Fr &nbsp;|&nbsp; 60 Minuten</div>
-      <div class="kurs-tag">Neu</div>
-    </div>
-    <div class="kurs-card">
-      <div class="kurs-num">05</div>
-      <div class="kurs-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
-      </div>
-      <div class="kurs-name">Functional Fitness</div>
-      <div class="kurs-info">Mo · Do · Sa &nbsp;|&nbsp; 50 Minuten</div>
-    </div>
-    <div class="kurs-card">
-      <div class="kurs-num">06</div>
-      <div class="kurs-icon">
-        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </div>
-      <div class="kurs-name">Personal Training</div>
-      <div class="kurs-info">Nach Vereinbarung &nbsp;|&nbsp; 60 Minuten</div>
+    <div class="feat-card">
+      <div class="feat-num">04</div>
+      <div class="feat-title">Community</div>
+      <div class="feat-desc">Teil einer aktiven Community in Kreuzberg — und 47 weiteren Clubs in 8 Ländern.</div>
     </div>
   </div>
 </section>
 
-<section class="preise" id="preise">
-  <p class="section-label">Mitgliedschaft</p>
-  <h2 class="section-title">DEIN PLAN</h2>
-  <div class="preise-grid">
-    <div class="preis-card">
-      <p class="plan-label">Basic</p>
-      <div class="preis-num"><sup>€</sup>29<sub>/Monat</sub></div>
-      <p class="preis-desc">Perfekt zum Einstieg</p>
-      <div class="preis-features">
-        <div class="preis-feature">Gerätebereich</div>
-        <div class="preis-feature">2 Kurse pro Woche</div>
-        <div class="preis-feature">Umkleide & Dusche</div>
+<!-- QUOTE -->
+<div class="quote-sec">
+  <div class="quote-bg"></div>
+  <div class="quote-content">
+    <div class="quote-mark">"</div>
+    <div class="quote-text">Das schönste Studio<br>von <em>Lage und Aussicht</em> her.</div>
+    <div class="quote-author">Google Bewertung · JOHN REED Kreuzberg · 5 Sterne</div>
+  </div>
+</div>
+
+<!-- MITGLIEDSCHAFT -->
+<section class="plans-sec" id="mitglied">
+  <p class="sec-label">Mitgliedschaft wählen</p>
+  <h2 class="sec-title">DEIN PLAN</h2>
+  <p class="sec-sub">Ob Einzel-Club oder alle 47 Clubs europaweit — wähle was zu dir passt.</p>
+  <div class="plans">
+    <div class="plan">
+      <p class="p-cluster">Cluster 1 — Kreuzberg</p>
+      <p class="p-name">Flex Basic</p>
+      <p class="p-old">vorher 60 €/Monat</p>
+      <div class="p-price">30<sub>€/Mo</sub></div>
+      <span class="p-save">Dauerhaft 30 € gespart</span>
+      <div class="p-div"></div>
+      <div class="p-feats">
+        <div class="pf on"><span class="pfi">✦</span>1 Club — Kreuzberg</div>
+        <div class="pf on"><span class="pfi">✦</span>Alle Geräte & Gewichte</div>
+        <div class="pf on"><span class="pfi">✦</span>Live DJ Erlebnis</div>
+        <div class="pf on"><span class="pfi">✦</span>Umkleide & Duschen</div>
+        <div class="pf off"><span class="pfi-x">—</span>Alle deutschen Clubs</div>
+        <div class="pf off"><span class="pfi-x">—</span>Europäische Clubs</div>
+        <div class="pf off"><span class="pfi-x">—</span>McFIT & Gold's Gym</div>
       </div>
-      <button class="btn-plan">Auswählen</button>
+      <button class="btn-p btn-p-o" onclick="window.open('https://wa.me/4930695054190?text=Flex%20Basic%20Kreuzberg')">Basic wählen</button>
+      <p class="p-note">Monatlich kündbar · Keine Anmeldegebühr</p>
     </div>
-    <div class="preis-card featured">
-      <p class="plan-label">Pro</p>
-      <div class="preis-num"><sup>€</sup>49<sub>/Monat</sub></div>
-      <p class="preis-desc">Unser beliebtester Plan</p>
-      <div class="preis-features">
-        <div class="preis-feature">Unbegrenzte Kurse</div>
-        <div class="preis-feature">Gerätebereich</div>
-        <div class="preis-feature">Sauna & Solarium</div>
-        <div class="preis-feature">App-Zugang</div>
+    <div class="plan feat">
+      <div class="plan-badge">Beliebtester Plan</div>
+      <p class="p-cluster">Cluster 2 — Deutschland</p>
+      <p class="p-name">Flex Deutschland</p>
+      <p class="p-old">vorher 70 €/Monat</p>
+      <div class="p-price">40<sub>€/Mo</sub></div>
+      <span class="p-save">Dauerhaft 30 € gespart</span>
+      <div class="p-div"></div>
+      <div class="p-feats">
+        <div class="pf on"><span class="pfi">✦</span>Alle deutschen JOHN REED</div>
+        <div class="pf on"><span class="pfi">✦</span>Alle Geräte & Gewichte</div>
+        <div class="pf on"><span class="pfi">✦</span>Live DJ Erlebnis</div>
+        <div class="pf on"><span class="pfi">✦</span>Umkleide & Duschen</div>
+        <div class="pf on"><span class="pfi">✦</span>McFIT Zugang inklusive</div>
+        <div class="pf off"><span class="pfi-x">—</span>Europäische Clubs</div>
+        <div class="pf off"><span class="pfi-x">—</span>Gold's Gym Zugang</div>
       </div>
-      <button class="btn-plan">Jetzt starten</button>
+      <button class="btn-p btn-p-g" onclick="window.open('https://wa.me/4930695054190?text=Flex%20Deutschland%20Plan')">Jetzt starten</button>
+      <p class="p-note">Monatlich kündbar · Keine Anmeldegebühr</p>
     </div>
-    <div class="preis-card">
-      <p class="plan-label">Premium</p>
-      <div class="preis-num"><sup>€</sup>79<sub>/Monat</sub></div>
-      <p class="preis-desc">Alles inklusive</p>
-      <div class="preis-features">
-        <div class="preis-feature">Alles aus Pro</div>
-        <div class="preis-feature">2x Personal Training</div>
-        <div class="preis-feature">Ernährungsberatung</div>
-        <div class="preis-feature">Priorität Kursbuchung</div>
+    <div class="plan">
+      <p class="p-cluster">Cluster 3 — Europa</p>
+      <p class="p-name">Flex Europa</p>
+      <p class="p-old">vorher 80 €/Monat</p>
+      <div class="p-price">50<sub>€/Mo</sub></div>
+      <span class="p-save">Dauerhaft 30 € gespart</span>
+      <div class="p-div"></div>
+      <div class="p-feats">
+        <div class="pf on"><span class="pfi">✦</span>Alle 47 Clubs in 8 Ländern</div>
+        <div class="pf on"><span class="pfi">✦</span>Alle Geräte & Gewichte</div>
+        <div class="pf on"><span class="pfi">✦</span>Live DJ Erlebnis</div>
+        <div class="pf on"><span class="pfi">✦</span>Umkleide & Duschen</div>
+        <div class="pf on"><span class="pfi">✦</span>McFIT Zugang inklusive</div>
+        <div class="pf on"><span class="pfi">✦</span>Gold's Gym Zugang</div>
+        <div class="pf on"><span class="pfi">✦</span>Priorität Service</div>
       </div>
-      <button class="btn-plan">Auswählen</button>
+      <button class="btn-p btn-p-o" onclick="window.open('https://wa.me/4930695054190?text=Flex%20Europa%20Plan')">Europa wählen</button>
+      <p class="p-note">Monatlich kündbar · Keine Anmeldegebühr</p>
     </div>
   </div>
 </section>
 
-<section class="trainer" id="trainer">
-  <p class="section-label">Das Team</p>
-  <h2 class="section-title">UNSERE TRAINER</h2>
-  <div class="trainer-grid">
-    <div class="trainer-card">
-      <div class="trainer-avatar">
-        <div class="trainer-initials">MK</div>
-        <div class="trainer-tag">Kraft & HIIT</div>
+<!-- BEWERTUNGEN -->
+<section class="reviews" id="bewertungen">
+  <p class="sec-label">Was Mitglieder sagen</p>
+  <div class="reviews-header">
+    <h2 class="sec-title" style="margin-bottom:0">BEWERTUNGEN</h2>
+    <div class="rating-big">
+      <div class="rating-num">4,5</div>
+      <div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-total">3.973 Google Bewertungen</div>
       </div>
-      <div class="trainer-name">Max Krüger</div>
-      <div class="trainer-role">7 Jahre Erfahrung · Zertif. Personaltrainer</div>
     </div>
-    <div class="trainer-card">
-      <div class="trainer-avatar">
-        <div class="trainer-initials">SL</div>
-        <div class="trainer-tag">Yoga & Mobility</div>
-      </div>
-      <div class="trainer-name">Sara Lorenz</div>
-      <div class="trainer-role">5 Jahre Erfahrung · Yoga Alliance 200h</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Meiner Meinung nach das schönste Studio von Lage und Aussicht her. Wirklich beeindruckend."</p>
+      <p class="rev-author">Google Bewertung · Kreuzberg</p>
     </div>
-    <div class="trainer-card">
-      <div class="trainer-avatar">
-        <div class="trainer-initials">TM</div>
-        <div class="trainer-tag">Boxing & Functional</div>
-      </div>
-      <div class="trainer-name">Tom Müller</div>
-      <div class="trainer-role">10 Jahre Erfahrung · Ex-Profiboxer</div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Sehr cooles Gym. Alles sehr sauber. Gut strukturiert. Viele Geräte, vor allem viele Kabelzüge!"</p>
+      <p class="rev-author">Dante I. · Google Bewertung</p>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <p class="rev-text">"Vor allem der Typ am Morgen ist der Hammer — immer hilfsbereit, super nett. Sehr empfehlenswert!"</p>
+      <p class="rev-author">Google Bewertung · Kreuzberg</p>
     </div>
   </div>
 </section>
 
-<div class="cta-section" id="kontakt">
-  <h2>DEIN ERSTES TRAINING IST KOSTENLOS.</h2>
-  <div class="cta-right">
-    <p>Kein Vertrag, kein Risiko. Komm einfach vorbei und überzeuge dich selbst.</p>
-    <button class="btn-white">Probetraining buchen</button>
+<!-- VERGLEICHSTABELLE -->
+<section class="tabelle">
+  <p class="sec-label">Planvergleich</p>
+  <h2 class="sec-title">WAS IST DABEI?</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Leistung</th>
+          <th>Basic<br><small style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted)">30 €/Mo</small></th>
+          <th class="gc">Deutschland<br><small style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted)">40 €/Mo</small></th>
+          <th>Europa<br><small style="font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;color:var(--muted)">50 €/Mo</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Club-Zugang</td><td>1 Club</td><td>Alle DE</td><td>47 EU-Clubs</td></tr>
+        <tr><td>Live DJs</td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td></tr>
+        <tr><td>Alle Geräte</td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td></tr>
+        <tr><td>Umkleide & Dusche</td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td></tr>
+        <tr><td>McFIT Zugang</td><td><span class="cx">—</span></td><td><span class="cg">✦</span></td><td><span class="cg">✦</span></td></tr>
+        <tr><td>Gold's Gym</td><td><span class="cx">—</span></td><td><span class="cx">—</span></td><td><span class="cg">✦</span></td></tr>
+        <tr><td>Anmeldegebühr</td><td><span class="cg">0 €</span></td><td><span class="cg">0 €</span></td><td><span class="cg">0 €</span></td></tr>
+        <tr><td>Mindestlaufzeit</td><td>Keine</td><td>Keine</td><td>Keine</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <p class="sec-label" style="text-align:center">Häufige Fragen</p>
+  <h2 class="sec-title" style="text-align:center">FAQ</h2>
+  <div class="faq-inner">
+    <div class="faq-item">
+      <div class="faq-q">Was ist das Flex Special genau? <span class="faq-ico">+</span></div>
+      <div class="faq-a">Das Flex Special gilt bis 26. Mai 2026: Die ersten 2 Monate kosten nur 10 €/Monat — danach dauerhaft 30 € statt 60 € (Cluster 1). Keine Anmeldegebühr, monatlich kündbar. Nur für Neukunden.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Kann ich monatlich kündigen? <span class="faq-ico">+</span></div>
+      <div class="faq-a">Ja, alle Flex-Tarife sind monatlich kündbar mit einem Monat Kündigungsfrist. Keine versteckte Mindestlaufzeit.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Wie buche ich ein Probetraining? <span class="faq-ico">+</span></div>
+      <div class="faq-a">Einfach per WhatsApp oder Telefon: 030 69505419. Wir buchen dir einen Termin — kostenlos und unverbindlich.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Welche Öffnungszeiten hat das Studio in Kreuzberg? <span class="faq-ico">+</span></div>
+      <div class="faq-a">JOHN REED Kreuzberg (Kottbusser Damm 1, 10967 Berlin) ist aktuell täglich bis 00:00 Uhr geöffnet. Für genaue Zeiten ruf uns an: 030 69505419.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Gibt es ein Mindestalter? <span class="faq-ico">+</span></div>
+      <div class="faq-a">Mitgliedschaften sind ab 15 Jahren möglich.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div class="location" id="kontakt">
+  <div class="loc-grid">
+    <div class="loc-item"><div class="loc-icon">📍</div><div><div class="loc-label">Adresse</div><div class="loc-val">Kottbusser Damm 1<br>10967 Berlin Kreuzberg</div></div></div>
+    <div class="loc-item"><div class="loc-icon">📞</div><div><div class="loc-label">Telefon & WhatsApp</div><div class="loc-val">030 69505419</div></div></div>
+    <div class="loc-item"><div class="loc-icon">🌐</div><div><div class="loc-label">Website</div><div class="loc-val">johnreed.fitness</div></div></div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <h2>BEREIT FÜR DAS<br><em>NÄCHSTE LEVEL?</em></h2>
+    <p>Erstes Training kostenlos · Keine Anmeldegebühr · Monatlich kündbar</p>
+  </div>
+  <div class="cta-btns">
+    <button class="btn-gold" onclick="document.getElementById('mitglied').scrollIntoView({behavior:'smooth'})">Plan auswählen</button>
+    <button class="btn-ghost" onclick="window.open('https://wa.me/4930695054190?text=Hallo%20JOHN%20REED%20Kreuzberg%2C%20ich%20m%C3%B6chte%20ein%20Probetraining%20buchen!')">💬 WhatsApp</button>
   </div>
 </div>
 
 <footer>
-  <div class="footer-logo">POWER<span>FIT</span></div>
-  <div class="footer-info">Musterstraße 1 · 10115 Berlin · info@powerfit.de · 030 12345678</div>
-  <div class="footer-links">
-    <a href="#">Impressum</a>
-    <a href="#">Datenschutz</a>
-    <a href="#">AGB</a>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">JOHN <em>REED</em></div>
+      <p class="f-desc">JOHN REED Fitness Music Club Berlin Kreuzberg. Training, Design, Musik und Community — Not your average gym. 4,5 Sterne bei Google.</p>
+    </div>
+    <div class="f-col">
+      <h4>Studio</h4>
+      <a href="#">Über JOHN REED</a>
+      <a href="#">Alle Clubs</a>
+      <a href="#">Probetraining</a>
+      <a href="#">Galerie</a>
+    </div>
+    <div class="f-col">
+      <h4>Mitgliedschaft</h4>
+      <a href="#">Flex Basic</a>
+      <a href="#">Flex Deutschland</a>
+      <a href="#">Flex Europa</a>
+      <a href="#">Flex Special</a>
+    </div>
+    <div class="f-col">
+      <h4>Kontakt</h4>
+      <a href="#">Kottbusser Damm 1</a>
+      <a href="#">10967 Berlin</a>
+      <a href="#">030 69505419</a>
+      <a href="#">johnreed.fitness</a>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2026 JOHN REED Fitness · Berlin Kreuzberg · Inoffizielle Fan-Seite</p>
+    <p style="display:flex;gap:1.5rem">
+      <a href="#" style="color:#2a2a2a;text-decoration:none;font-size:11px">Impressum</a>
+      <a href="#" style="color:#2a2a2a;text-decoration:none;font-size:11px">Datenschutz</a>
+    </p>
   </div>
 </footer>
 
+<button class="wa-btn" onclick="window.open('https://wa.me/4930695054190?text=Hallo%20JOHN%20REED%20Kreuzberg!')" title="WhatsApp">💬</button>
+
+<script>
+const end = new Date('2026-05-26T23:59:59');
+function tick() {
+  const d = end - new Date();
+  if(d<=0) return;
+  document.getElementById('cd-d').textContent = String(Math.floor(d/86400000)).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(Math.floor(d%86400000/3600000)).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(Math.floor(d%3600000/60000)).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(Math.floor(d%60000/1000)).padStart(2,'0');
+}
+setInterval(tick,1000); tick();
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const i=q.parentElement, open=i.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(x=>x.classList.remove('open'));
+    if(!open) i.classList.add('open');
+  });
+});
+</script>
 </body>
 </html>
