@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerFit Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8352A;
+    --dark: #0f0f0f;
+    --darker: #080808;
+    --gray: #1a1a1a;
+    --light: #f5f5f0;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--darker);
+    color: var(--light);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; }
+  .logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 300; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--light); }
+  .nav-cta {
+    background: var(--red); color: white; border: none;
+    padding: 10px 22px; font-size: 13px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; letter-spacing: 0.5px; cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative;
+    background: var(--darker);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 40%, rgba(232,53,42,0.12) 0%, transparent 65%);
+  }
+  .hero-line {
+    position: absolute; top: 0; left: 3rem;
+    width: 1px; height: 100%; background: var(--border);
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 3px; color: var(--red);
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    animation: fadeUp 0.8s ease 0.1s both;
+  }
+  .hero h1 .outline {
+    -webkit-text-stroke: 1px var(--light);
+    color: transparent;
+  }
+  .hero h1 .red { color: var(--red); }
+  .hero-sub {
+    max-width: 400px;
+    font-size: 15px; font-weight: 300; color: var(--muted);
+    line-height: 1.7; margin-top: 2rem;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center; margin-top: 2.5rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .btn-red {
+    background: var(--red); color: white; border: none;
+    padding: 14px 32px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer; letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+  }
+  .btn-red:hover { opacity: 0.85; }
+  .btn-ghost {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    padding: 14px 32px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s;
+  }
+  .btn-ghost:hover { color: var(--light); border-color: rgba(255,255,255,0.25); }
+  .hero-stats {
+    position: absolute; right: 3rem; bottom: 5rem;
+    display: flex; flex-direction: column; gap: 2rem;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .hero-stat { text-align: right; }
+  .hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--light); line-height: 1; }
+  .hero-stat-label { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--red); padding: 12px 0; overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner { display: inline-block; animation: ticker 20s linear infinite; }
+  .ticker-inner span {
+    font-family: 'Bebas Neue', sans-serif; font-size: 16px;
+    letter-spacing: 3px; margin: 0 2rem; color: white;
+  }
+  .ticker-inner span.dot { color: rgba(255,255,255,0.4); }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 64px);
+    line-height: 1; margin-bottom: 3rem;
+  }
+
+  /* KURSE */
+  .kurse { background: var(--dark); }
+  .kurse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+  .kurs-card {
+    background: var(--dark); padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .kurs-card:hover { background: var(--gray); }
+  .kurs-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 64px;
+    color: rgba(255,255,255,0.04); position: absolute; top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .kurs-icon {
+    width: 44px; height: 44px; background: rgba(232,53,42,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .kurs-icon svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+  .kurs-name { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .kurs-info { font-size: 13px; color: var(--muted); font-weight: 300; }
+  .kurs-tag {
+    display: inline-block; background: var(--red); color: white;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 10px; margin-top: 1rem;
+  }
+
+  /* PREISE */
+  .preise { background: var(--darker); }
+  .preise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); }
+  .preis-card {
+    background: var(--darker); padding: 2.5rem 2rem;
+    position: relative;
+  }
+  .preis-card.featured { background: var(--red); }
+  .preis-card.featured .preis-desc { color: rgba(255,255,255,0.7); }
+  .preis-card.featured .preis-feature { color: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.15); }
+  .preis-card.featured .btn-plan { background: white; color: var(--red); }
+  .plan-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .preis-card.featured .plan-label { color: rgba(255,255,255,0.6); }
+  .preis-num { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1; }
+  .preis-num sup { font-size: 28px; vertical-align: top; margin-top: 10px; display: inline-block; }
+  .preis-num sub { font-size: 16px; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--muted); }
+  .preis-card.featured .preis-num sub { color: rgba(255,255,255,0.6); }
+  .preis-desc { font-size: 13px; color: var(--muted); margin-top: 0.5rem; margin-bottom: 2rem; font-weight: 300; }
+  .preis-features { display: flex; flex-direction: column; gap: 0; margin-bottom: 2rem; }
+  .preis-feature {
+    font-size: 13px; color: var(--light); padding: 12px 0;
+    border-bottom: 1px solid var(--border); font-weight: 300;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .preis-feature::before { content: '—'; color: var(--red); flex-shrink: 0; }
+  .preis-card.featured .preis-feature::before { color: white; }
+  .btn-plan {
+    width: 100%; background: transparent; color: var(--light);
+    border: 1px solid var(--border); padding: 13px;
+    font-size: 13px; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.5px; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-plan:hover { border-color: rgba(255,255,255,0.3); }
+
+  /* TRAINER */
+  .trainer { background: var(--dark); }
+  .trainer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .trainer-card { }
+  .trainer-avatar {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem; position: relative; overflow: hidden;
+  }
+  .trainer-initials {
+    font-family: 'Bebas Neue', sans-serif; font-size: 80px;
+    color: rgba(255,255,255,0.06); letter-spacing: 4px;
+  }
+  .trainer-tag {
+    position: absolute; bottom: 1rem; left: 1rem;
+    background: var(--red); font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 4px 12px; color: white;
+  }
+  .trainer-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; }
+  .trainer-role { font-size: 13px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--red); padding: 6rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px); line-height: 1;
+    max-width: 600px;
+  }
+  .cta-right { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
+  .cta-right p { font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 300; max-width: 280px; text-align: right; }
+  .btn-white {
+    background: white; color: var(--red); border: none;
+    padding: 14px 36px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s;
+  }
+  .btn-white:hover { opacity: 0.9; }
+
+  /* FOOTER */
+  footer {
+    background: var(--darker); padding: 2.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; }
+  .footer-logo span { color: var(--red); }
+  .footer-info { font-size: 13px; color: var(--muted); font-weight: 300; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 1px; }
+  .footer-links a:hover { color: var(--light); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .kurse-grid, .preise-grid, .trainer-grid { grid-template-columns: 1fr; }
+    .cta-section { flex-direction: column; gap: 2rem; text-align: center; }
+    .cta-right { align-items: center; }
+    .cta-right p { text-align: center; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">POWER<span>FIT</span></div>
+  <ul class="nav-links">
+    <li><a href="#kurse">Kurse</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#trainer">Trainer</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <button class="nav-cta">Probetraining</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <p class="hero-tag">Fitnessstudio · Berlin Mitte</p>
+  <h1>
+    STÄRKER<br>
+    <span class="outline">ALS</span><br>
+    <span class="red">GESTERN.</span>
+  </h1>
+  <p class="hero-sub">Modernes Training, erfahrene Trainer und eine Community die dich täglich pusht. Dein erstes Probetraining ist kostenlos.</p>
+  <div class="hero-actions">
+    <button class="btn-red">Jetzt starten</button>
+    <button class="btn-ghost">Mehr erfahren</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">1.200+</div>
+      <div class="hero-stat-label">Mitglieder</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">18</div>
+      <div class="hero-stat-label">Kurse / Woche</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">8</div>
+      <div class="hero-stat-label">Trainer</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>HIIT TRAINING</span><span class="dot">·</span>
+    <span>KRAFTTRAINING</span><span class="dot">·</span>
+    <span>YOGA & MOBILITY</span><span class="dot">·</span>
+    <span>PERSONAL TRAINING</span><span class="dot">·</span>
+    <span>BOXING</span><span class="dot">·</span>
+    <span>FUNCTIONAL FITNESS</span><span class="dot">·</span>
+    <span>HIIT TRAINING</span><span class="dot">·</span>
+    <span>KRAFTTRAINING</span><span class="dot">·</span>
+    <span>YOGA & MOBILITY</span><span class="dot">·</span>
+    <span>PERSONAL TRAINING</span><span class="dot">·</span>
+    <span>BOXING</span><span class="dot">·</span>
+    <span>FUNCTIONAL FITNESS</span><span class="dot">·</span>
+  </div>
+</div>
+
+<section class="kurse" id="kurse">
+  <p class="section-label">Was wir anbieten</p>
+  <h2 class="section-title">UNSERE KURSE</h2>
+  <div class="kurse-grid">
+    <div class="kurs-card">
+      <div class="kurs-num">01</div>
+      <div class="kurs-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <div class="kurs-name">HIIT Training</div>
+      <div class="kurs-info">Mo · Mi · Fr &nbsp;|&nbsp; 60 Minuten</div>
+      <div class="kurs-tag">Beliebt</div>
+    </div>
+    <div class="kurs-card">
+      <div class="kurs-num">02</div>
+      <div class="kurs-icon">
+        <svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12M2 7h4M18 7h4M2 17h4M18 17h4"/></svg>
+      </div>
+      <div class="kurs-name">Krafttraining</div>
+      <div class="kurs-info">Di · Do · Sa &nbsp;|&nbsp; 75 Minuten</div>
+    </div>
+    <div class="kurs-card">
+      <div class="kurs-num">03</div>
+      <div class="kurs-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v8M9 10l3-3 3 3M9 21l3-6 3 6"/></svg>
+      </div>
+      <div class="kurs-name">Yoga & Mobility</div>
+      <div class="kurs-info">Mo · Mi · So &nbsp;|&nbsp; 60 Minuten</div>
+    </div>
+    <div class="kurs-card">
+      <div class="kurs-num">04</div>
+      <div class="kurs-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      </div>
+      <div class="kurs-name">Boxing</div>
+      <div class="kurs-info">Di · Fr &nbsp;|&nbsp; 60 Minuten</div>
+      <div class="kurs-tag">Neu</div>
+    </div>
+    <div class="kurs-card">
+      <div class="kurs-num">05</div>
+      <div class="kurs-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+      </div>
+      <div class="kurs-name">Functional Fitness</div>
+      <div class="kurs-info">Mo · Do · Sa &nbsp;|&nbsp; 50 Minuten</div>
+    </div>
+    <div class="kurs-card">
+      <div class="kurs-num">06</div>
+      <div class="kurs-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="kurs-name">Personal Training</div>
+      <div class="kurs-info">Nach Vereinbarung &nbsp;|&nbsp; 60 Minuten</div>
+    </div>
+  </div>
+</section>
+
+<section class="preise" id="preise">
+  <p class="section-label">Mitgliedschaft</p>
+  <h2 class="section-title">DEIN PLAN</h2>
+  <div class="preise-grid">
+    <div class="preis-card">
+      <p class="plan-label">Basic</p>
+      <div class="preis-num"><sup>€</sup>29<sub>/Monat</sub></div>
+      <p class="preis-desc">Perfekt zum Einstieg</p>
+      <div class="preis-features">
+        <div class="preis-feature">Gerätebereich</div>
+        <div class="preis-feature">2 Kurse pro Woche</div>
+        <div class="preis-feature">Umkleide & Dusche</div>
+      </div>
+      <button class="btn-plan">Auswählen</button>
+    </div>
+    <div class="preis-card featured">
+      <p class="plan-label">Pro</p>
+      <div class="preis-num"><sup>€</sup>49<sub>/Monat</sub></div>
+      <p class="preis-desc">Unser beliebtester Plan</p>
+      <div class="preis-features">
+        <div class="preis-feature">Unbegrenzte Kurse</div>
+        <div class="preis-feature">Gerätebereich</div>
+        <div class="preis-feature">Sauna & Solarium</div>
+        <div class="preis-feature">App-Zugang</div>
+      </div>
+      <button class="btn-plan">Jetzt starten</button>
+    </div>
+    <div class="preis-card">
+      <p class="plan-label">Premium</p>
+      <div class="preis-num"><sup>€</sup>79<sub>/Monat</sub></div>
+      <p class="preis-desc">Alles inklusive</p>
+      <div class="preis-features">
+        <div class="preis-feature">Alles aus Pro</div>
+        <div class="preis-feature">2x Personal Training</div>
+        <div class="preis-feature">Ernährungsberatung</div>
+        <div class="preis-feature">Priorität Kursbuchung</div>
+      </div>
+      <button class="btn-plan">Auswählen</button>
+    </div>
+  </div>
+</section>
+
+<section class="trainer" id="trainer">
+  <p class="section-label">Das Team</p>
+  <h2 class="section-title">UNSERE TRAINER</h2>
+  <div class="trainer-grid">
+    <div class="trainer-card">
+      <div class="trainer-avatar">
+        <div class="trainer-initials">MK</div>
+        <div class="trainer-tag">Kraft & HIIT</div>
+      </div>
+      <div class="trainer-name">Max Krüger</div>
+      <div class="trainer-role">7 Jahre Erfahrung · Zertif. Personaltrainer</div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-avatar">
+        <div class="trainer-initials">SL</div>
+        <div class="trainer-tag">Yoga & Mobility</div>
+      </div>
+      <div class="trainer-name">Sara Lorenz</div>
+      <div class="trainer-role">5 Jahre Erfahrung · Yoga Alliance 200h</div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-avatar">
+        <div class="trainer-initials">TM</div>
+        <div class="trainer-tag">Boxing & Functional</div>
+      </div>
+      <div class="trainer-name">Tom Müller</div>
+      <div class="trainer-role">10 Jahre Erfahrung · Ex-Profiboxer</div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section" id="kontakt">
+  <h2>DEIN ERSTES TRAINING IST KOSTENLOS.</h2>
+  <div class="cta-right">
+    <p>Kein Vertrag, kein Risiko. Komm einfach vorbei und überzeuge dich selbst.</p>
+    <button class="btn-white">Probetraining buchen</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">POWER<span>FIT</span></div>
+  <div class="footer-info">Musterstraße 1 · 10115 Berlin · info@powerfit.de · 030 12345678</div>
+  <div class="footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">AGB</a>
+  </div>
+</footer>
+
+</body>
+</html>
